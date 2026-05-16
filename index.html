@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marna Coffee House</title>
+
+  <!-- Google Fonts: Cormorant Garamond Italic + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,600;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind config: brand tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage:     '#7A8F6A',
+            cream:    '#F5EFE6',
+            caramel:  '#C4924A',
+            espresso: '#2A1A0E',
+            charcoal: '#3A3A3A',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body:    ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          borderRadius: {
+            pill: '9999px',
+            card: '1.25rem',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ─── Brand Variables ─────────────────────────────── */
+    :root {
+      --sage:       #7A8F6A;
+      --sage-lt:    #9BAD8A;
+      --cream:      #F5EFE6;
+      --cream-dk:   #EDE5D8;
+      --white:      #FFFFFF;
+      --caramel:    #C4924A;
+      --caramel-lt: #D4A86A;
+      --espresso:   #2A1A0E;
+      --charcoal:   #3A3A3A;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      font-family: var(--font-body);
+      color: var(--charcoal);
+    }
+
+    /* ─── Grain Texture ───────────────────────────────── */
+    .grain-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      filter: url(#grain);
+      opacity: 0.055;
+      background: var(--espresso);
+      z-index: 1;
+    }
+
+    /* ─── Nav ─────────────────────────────────────────── */
+    #main-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      background: rgba(245, 239, 230, 0);
+      transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+    }
+    #main-nav.scrolled {
+      background: rgba(245, 239, 230, 0.96);
+      box-shadow: 0 2px 24px rgba(42, 26, 14, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .nav-link {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+    .nav-link:hover { opacity: 1; color: var(--sage); }
+    .nav-link:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; border-radius: 2px; }
+
+    /* ─── Buttons ─────────────────────────────────────── */
+    .btn-sage {
+      display: inline-block;
+      background: var(--sage);
+      color: var(--white);
+      padding: 0.875rem 2.25rem;
+      border-radius: var(--pill);
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.22s ease, transform 0.15s ease, box-shadow 0.22s ease;
+    }
+    .btn-sage:hover  { background: var(--sage-lt); transform: translateY(-1px); box-shadow: 0 4px 22px rgba(122, 143, 106, 0.38); }
+    .btn-sage:active { transform: translateY(0); box-shadow: none; }
+    .btn-sage:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--espresso);
+      padding: 0.875rem 2.25rem;
+      border-radius: var(--pill);
+      border: 1.5px solid var(--espresso);
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.22s ease, color 0.22s ease, transform 0.15s ease;
+    }
+    .btn-outline:hover  { background: var(--espresso); color: var(--cream); transform: translateY(-1px); }
+    .btn-outline:active { transform: translateY(0); }
+    .btn-outline:focus-visible { outline: 2px solid var(--espresso); outline-offset: 3px; }
+
+    .btn-caramel {
+      display: inline-block;
+      background: var(--caramel);
+      color: var(--white);
+      padding: 0.75rem 2rem;
+      border-radius: var(--pill);
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.22s ease, transform 0.15s ease;
+    }
+    .btn-caramel:hover  { background: var(--caramel-lt); transform: translateY(-1px); }
+    .btn-caramel:active { transform: translateY(0); }
+    .btn-caramel:focus-visible { outline: 2px solid var(--caramel); outline-offset: 3px; }
+
+    /* ─── Section Labels ──────────────────────────────── */
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage);
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    /* ─── Display Headings ────────────────────────────── */
+    .display-heading {
+      font-family: var(--font-display);
+      font-style: italic;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      color: var(--espresso);
+    }
+
+    /* ─── Pillars Section ─────────────────────────────── */
+    .pillar-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(245, 239, 230, 0.1);
+      border-radius: 1.25rem;
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease;
+    }
+    .pillar-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.07); }
+
+    /* ─── Menu Cards ──────────────────────────────────── */
+    .menu-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+    .menu-scroll::-webkit-scrollbar { display: none; }
+
+    .menu-card {
+      flex-shrink: 0;
+      width: 272px;
+      background: var(--white);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      box-shadow:
+        0 4px 24px rgba(42, 26, 14, 0.08),
+        0 1px 4px rgba(42, 26, 14, 0.04);
+      transition: box-shadow 0.28s ease;
+    }
+    .menu-card:hover { box-shadow: 0 10px 40px rgba(42, 26, 14, 0.14), 0 2px 8px rgba(42, 26, 14, 0.06); }
+    .menu-card-img { overflow: hidden; aspect-ratio: 4/3; position: relative; }
+    .menu-card-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .menu-card:hover .menu-card-img img { transform: scale(1.05); }
+
+    /* ─── Footer Social Links ─────────────────────────── */
+    .social-link {
+      color: rgba(245, 239, 230, 0.45);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .social-link:hover { color: var(--caramel); transform: translateY(-2px); }
+    .social-link:focus-visible { outline: 2px solid var(--caramel); outline-offset: 3px; border-radius: 3px; }
+
+    /* ─── Hours Table ─────────────────────────────────── */
+    .hours-row { border-bottom: 1px solid rgba(42, 26, 14, 0.08); }
+    .hours-row:last-child { border-bottom: none; }
+
+    /* ─── Reveal Animations ───────────────────────────── */
+    [data-animate] > * {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-animate].is-visible > * { opacity: 1; transform: translateY(0); }
+    [data-animate].is-visible > *:nth-child(1) { transition-delay: 0s; }
+    [data-animate].is-visible > *:nth-child(2) { transition-delay: 0.1s; }
+    [data-animate].is-visible > *:nth-child(3) { transition-delay: 0.2s; }
+    [data-animate].is-visible > *:nth-child(4) { transition-delay: 0.3s; }
+    [data-animate].is-visible > *:nth-child(5) { transition-delay: 0.4s; }
+
+    /* ─── Image overlay cards ─────────────────────────── */
+    .img-card { position: relative; border-radius: 1.25rem; overflow: hidden; }
+    .img-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(42, 26, 14, 0.45) 0%, transparent 55%);
+    }
+
+    /* ─── Mobile Nav Drawer ───────────────────────────── */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--cream);
+      z-index: 49;
+      padding: 6rem 2rem 2rem;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    #mobile-menu.open { display: flex; }
+    .mobile-nav-link {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 2.5rem;
+      color: var(--espresso);
+      text-decoration: none;
+      opacity: 0.85;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+    .mobile-nav-link:hover { opacity: 1; color: var(--sage); }
+
+    /* ─── Mobile Nav: hide bar, float hamburger only ──── */
+    @media (max-width: 767px) {
+      #main-nav { display: none !important; }
+      #mobile-fab { display: flex !important; }
+    }
+    @media (min-width: 768px) {
+      #mobile-fab { display: none !important; }
+    }
+    #mobile-fab {
+      position: fixed;
+      top: 1.125rem;
+      right: 1.125rem;
+      z-index: 51;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: rgba(245, 239, 230, 0.92);
+      box-shadow: 0 2px 16px rgba(42, 26, 14, 0.14), 0 1px 4px rgba(42, 26, 14, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    #mobile-fab:hover { transform: scale(1.06); box-shadow: 0 4px 20px rgba(42,26,14,0.18); }
+    #mobile-fab:active { transform: scale(0.97); }
+
+    /* ─── Reduced Motion ──────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      [data-animate] > * { transition: none; }
+      .btn-sage, .btn-outline, .btn-caramel, .pillar-card,
+      .menu-card, .menu-card-img img, .social-link { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SVG Defs: Grain Filter + Icon Symbols -->
+  <svg style="display:none" aria-hidden="true">
+    <defs>
+      <filter id="grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="4" stitchTiles="stitch" result="noise"/>
+        <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+        <feBlend in="SourceGraphic" in2="grayNoise" mode="overlay" result="blend"/>
+        <feComposite in="blend" in2="SourceGraphic" operator="in"/>
+      </filter>
+    </defs>
+
+    <!-- Coffee cup icon -->
+    <symbol id="icon-coffee" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 8h1a4 4 0 0 1 0 8h-1"/>
+      <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/>
+      <line x1="6" y1="2" x2="6" y2="4"/>
+      <line x1="10" y1="2" x2="10" y2="4"/>
+      <line x1="14" y1="2" x2="14" y2="4"/>
+    </symbol>
+
+    <!-- Book icon -->
+    <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+    </symbol>
+
+    <!-- Paw icon -->
+    <symbol id="icon-paw" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="4" r="2"/>
+      <circle cx="18" cy="8" r="2"/>
+      <circle cx="4" cy="8" r="2"/>
+      <circle cx="6.5" cy="14.5" r="2"/>
+      <path d="M12 20c-3.3 0-6-2.7-6-6 0-1.1.3-2.2.9-3.1.6-.9 1.5-1.6 2.5-2 .5-.2 1-.3 1.6-.3h2c.6 0 1.1.1 1.6.3 1 .4 1.9 1.1 2.5 2 .6.9.9 2 .9 3.1 0 3.3-2.7 6-6 6z"/>
+    </symbol>
+
+    <!-- Wifi icon -->
+    <symbol id="icon-wifi" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+      <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+      <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+      <line x1="12" y1="20" x2="12.01" y2="20"/>
+    </symbol>
+
+    <!-- Instagram icon -->
+    <symbol id="icon-instagram" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+    </symbol>
+
+    <!-- Map pin icon -->
+    <symbol id="icon-map" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+      <circle cx="12" cy="10" r="3"/>
+    </symbol>
+
+    <!-- Clock icon -->
+    <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <polyline points="12 6 12 12 16 14"/>
+    </symbol>
+  </svg>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <a href="#about"   class="mobile-nav-link" onclick="closeMobileMenu()">About</a>
+    <a href="#pillars" class="mobile-nav-link" onclick="closeMobileMenu()">Our Values</a>
+    <a href="#menu"    class="mobile-nav-link" onclick="closeMobileMenu()">Menu</a>
+    <a href="#visit"   class="mobile-nav-link" onclick="closeMobileMenu()">Visit</a>
+    <div class="mt-auto">
+      <a href="#visit" class="btn-sage" onclick="closeMobileMenu()">Settle In: Stay a While</a>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       NAV
+  ══════════════════════════════════════════════════════════ -->
+  <nav id="main-nav" role="navigation" aria-label="Main navigation">
+    <div id="nav-inner" style="max-width:72rem; margin:0 auto; padding:0 1.5rem; height:4.25rem;
+                display:flex; align-items:center; justify-content:space-between;">
+
+      <!-- Logo + Wordmark -->
+      <a id="nav-logo" href="#" style="display:flex; align-items:center; gap:0.625rem; text-decoration:none;"
+         aria-label="Marna Coffee House — home">
+        <img src="brand_assets/image copy.png" alt="Marna m monogram"
+             style="height:2.25rem; width:2.25rem; object-fit:contain; mix-blend-mode:multiply;" />
+        <div>
+          <p style="font-family:var(--font-display); font-style:italic; font-size:1.125rem;
+                    color:var(--espresso); line-height:1; margin:0;">marna</p>
+          <p style="font-family:var(--font-body); font-size:0.55rem; letter-spacing:0.18em;
+                    text-transform:uppercase; color:var(--charcoal); opacity:0.55;
+                    line-height:1; margin:0;">coffee house</p>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul style="display:flex; gap:2.5rem; list-style:none; margin:0; padding:0;"
+          class="hidden md:flex">
+        <li><a href="#about"   class="nav-link">About</a></li>
+        <li><a href="#pillars" class="nav-link">Our Values</a></li>
+        <li><a href="#menu"    class="nav-link">Menu</a></li>
+        <li><a href="#visit"   class="nav-link">Visit</a></li>
+      </ul>
+
+      <!-- Desktop CTA -->
+      <a href="#visit" class="btn-sage hidden md:inline-block"
+         style="padding:0.6rem 1.5rem; font-size:0.65rem;">
+        Find Us
+      </a>
+
+      <!-- Mobile Hamburger -->
+      <button id="hamburger" aria-label="Open menu" aria-expanded="false"
+              onclick="toggleMobileMenu()"
+              class="md:hidden"
+              style="background:none; border:none; cursor:pointer; padding:0.5rem;
+                     display:flex; flex-direction:column; gap:5px;">
+        <span style="display:block; width:22px; height:2px; background:var(--espresso); border-radius:2px;"></span>
+        <span style="display:block; width:22px; height:2px; background:var(--espresso); border-radius:2px;"></span>
+        <span style="display:block; width:16px; height:2px; background:var(--espresso); border-radius:2px;"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Floating Hamburger (mobile only, fixed) -->
+  <button id="mobile-fab" aria-label="Open menu" aria-expanded="false"
+          onclick="toggleMobileMenu()">
+    <span style="display:block; width:20px; height:2px; background:var(--espresso); border-radius:2px;"></span>
+    <span style="display:block; width:20px; height:2px; background:var(--espresso); border-radius:2px;"></span>
+    <span style="display:block; width:14px; height:2px; background:var(--espresso); border-radius:2px;"></span>
+  </button>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════════════════════ -->
+  <section id="hero" style="min-height:100svh; position:relative; overflow:hidden;
+                             display:flex; align-items:center; justify-content:center;">
+
+    <!-- Layered radial gradients -->
+    <div style="position:absolute; inset:0; z-index:0;
+      background:
+        radial-gradient(ellipse 75% 55% at 18% 25%, rgba(122,143,106,0.30) 0%, transparent 62%),
+        radial-gradient(ellipse 55% 48% at 80% 72%, rgba(196,146,74,0.18) 0%, transparent 58%),
+        radial-gradient(ellipse 90% 80% at 50% 40%, rgba(122,143,106,0.08) 0%, transparent 70%),
+        linear-gradient(160deg, #F5EFE6 0%, #EDE5D8 100%);
+    "></div>
+
+    <!-- Grain overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Hero Content -->
+    <div style="position:relative; z-index:2; text-align:center; padding:6rem 1.5rem 4rem;
+                max-width:56rem; margin:0 auto;">
+
+      <!-- Eyebrow -->
+      <span class="section-label" style="color:rgba(122,143,106,0.85); letter-spacing:0.28em; margin-bottom:1.5rem;">
+        Kingston's favourite corner
+      </span>
+
+      <!-- Main Headline -->
+      <h1 class="display-heading"
+          style="font-size:clamp(3.75rem, 11vw, 9rem); margin:0 0 1.5rem;">
+        That Good,<br>Dog Day.
+      </h1>
+
+      <!-- Subheadline -->
+      <p style="font-family:var(--font-body); font-weight:300; font-size:1.0625rem;
+                line-height:1.75; color:var(--charcoal); opacity:0.75;
+                max-width:34rem; margin:0 auto 2.75rem;">
+        A corner for slow mornings, good books,<br class="hidden sm:block" />
+        and four-legged friends.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div style="display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; align-items:center;">
+        <a href="#about" class="btn-sage">Settle In: Stay a While</a>
+        <a href="#menu"  class="btn-outline">View Our Menu</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       ABOUT
+  ══════════════════════════════════════════════════════════ -->
+  <section id="about" style="padding:7rem 1.5rem; background:var(--cream);">
+    <div style="max-width:72rem; margin:0 auto;" data-animate>
+
+      <!-- Grid: text left, images right -->
+      <div class="grid md:grid-cols-2" style="gap:4rem; align-items:center;">
+
+        <!-- Text Column -->
+        <div>
+          <span class="section-label">Our Story</span>
+          <h2 class="display-heading"
+              style="font-size:clamp(2.5rem, 5.5vw, 4.25rem); margin:0 0 1.5rem;">
+            A corner for<br>slow mornings.
+          </h2>
+          <p style="font-family:var(--font-body); font-weight:300; font-size:1rem;
+                    line-height:1.85; color:var(--charcoal); opacity:0.8; max-width:28rem;
+                    margin:0 0 1rem;">
+            Marna is the kind of place you bring a book and stay until the light changes.
+            We brew single-origin espresso, keep the corners quiet, and welcome every
+            dog through the door.
+          </p>
+          <p style="font-family:var(--font-body); font-weight:300; font-size:1rem;
+                    line-height:1.85; color:var(--charcoal); opacity:0.8; max-width:28rem;
+                    margin:0 0 2.25rem;">
+            Born from a love of neighbourhood rhythm — the regulars who always sit
+            by the window, the paperbacks traded between strangers, the tail-wags
+            at the door. This is that place.
+          </p>
+          <a href="#menu" class="btn-caramel">New Beans → Go Go Go</a>
+        </div>
+
+        <!-- Image Grid -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.875rem;">
+          <div class="img-card" style="aspect-ratio:3/2;">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=480&h=320&fit=crop&auto=format"
+                 alt="Coffee being poured"
+                 style="width:100%; height:100%; object-fit:cover;" />
+            <div class="img-card-overlay"></div>
+          </div>
+          <div class="img-card" style="aspect-ratio:3/2; margin-top:1.5rem;">
+            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=480&h=320&fit=crop&auto=format"
+                 alt="Books on a shelf"
+                 style="width:100%; height:100%; object-fit:cover;" />
+            <div class="img-card-overlay"></div>
+          </div>
+          <div class="img-card" style="aspect-ratio:3/2;">
+            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=480&h=320&fit=crop&auto=format"
+                 alt="Dog in the cafe"
+                 style="width:100%; height:100%; object-fit:cover;" />
+            <div class="img-card-overlay"></div>
+          </div>
+          <div class="img-card" style="aspect-ratio:3/2; margin-top:-1.5rem;">
+            <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=480&h=320&fit=crop&auto=format"
+                 alt="Morning light in the cafe"
+                 style="width:100%; height:100%; object-fit:cover;" />
+            <div class="img-card-overlay"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PILLARS (dark section)
+  ══════════════════════════════════════════════════════════ -->
+  <section id="pillars" style="padding:7rem 1.5rem; background:var(--espresso); position:relative; overflow:hidden;">
+
+    <!-- Subtle background texture -->
+    <div style="position:absolute; inset:0; z-index:0;
+      background:
+        radial-gradient(ellipse 70% 60% at 15% 50%, rgba(122,143,106,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 70% at 85% 20%, rgba(196,146,74,0.08) 0%, transparent 55%);
+    "></div>
+
+    <div style="max-width:72rem; margin:0 auto; position:relative; z-index:1;" data-animate>
+
+      <div style="text-align:center; margin-bottom:4rem;">
+        <span class="section-label" style="color:rgba(122,143,106,0.75);">What We're About</span>
+        <h2 style="font-family:var(--font-display); font-style:italic; font-size:clamp(2.25rem,5vw,3.75rem);
+                   color:var(--cream); letter-spacing:-0.025em; line-height:1.05; margin:0;">
+          Three reasons to stay longer.
+        </h2>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid md:grid-cols-3" style="gap:1.25rem;">
+
+        <!-- Card 1: Coffee -->
+        <div class="pillar-card">
+          <div style="width:3rem; height:3rem; border-radius:50%; background:rgba(122,143,106,0.18);
+                      display:flex; align-items:center; justify-content:center;">
+            <svg width="22" height="22" stroke="#7A8F6A" stroke-width="1.6" fill="none"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <use href="#icon-coffee"/>
+            </svg>
+          </div>
+          <h3 style="font-family:var(--font-display); font-style:italic; font-size:1.875rem;
+                     color:var(--cream); line-height:1.1; margin:0;">
+            Coffee &amp; Brews
+          </h3>
+          <p style="font-family:var(--font-body); font-weight:300; font-size:0.9rem;
+                    line-height:1.75; color:rgba(245,239,230,0.62); margin:0;">
+            Single-origin pour-overs, seasonal lattes, and espresso pulled with intention.
+            Every cup earns its moment.
+          </p>
+          <div style="margin-top:auto; height:2px; width:2rem; border-radius:999px; background:var(--sage);"></div>
+        </div>
+
+        <!-- Card 2: Reading Nooks -->
+        <div class="pillar-card">
+          <div style="width:3rem; height:3rem; border-radius:50%; background:rgba(245,239,230,0.1);
+                      display:flex; align-items:center; justify-content:center;">
+            <svg width="22" height="22" stroke="#F5EFE6" stroke-width="1.6" fill="none"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <use href="#icon-book"/>
+            </svg>
+          </div>
+          <h3 style="font-family:var(--font-display); font-style:italic; font-size:1.875rem;
+                     color:var(--cream); line-height:1.1; margin:0;">
+            Reading Nooks
+          </h3>
+          <p style="font-family:var(--font-body); font-weight:300; font-size:0.9rem;
+                    line-height:1.75; color:rgba(245,239,230,0.62); margin:0;">
+            Quiet corners, soft light, and a curated lending shelf. Borrow one,
+            leave one. Linger as long as you like.
+          </p>
+          <div style="margin-top:auto; height:2px; width:2rem; border-radius:999px; background:rgba(245,239,230,0.4);"></div>
+        </div>
+
+        <!-- Card 3: Pet Friendly -->
+        <div class="pillar-card">
+          <div style="width:3rem; height:3rem; border-radius:50%; background:rgba(196,146,74,0.15);
+                      display:flex; align-items:center; justify-content:center;">
+            <svg width="22" height="22" stroke="#C4924A" stroke-width="1.6" fill="none"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <use href="#icon-paw"/>
+            </svg>
+          </div>
+          <h3 style="font-family:var(--font-display); font-style:italic; font-size:1.875rem;
+                     color:var(--cream); line-height:1.1; margin:0;">
+            Pet-Friendly
+          </h3>
+          <p style="font-family:var(--font-body); font-weight:300; font-size:0.9rem;
+                    line-height:1.75; color:rgba(245,239,230,0.62); margin:0;">
+            Dogs welcome at the counter, the patio, and in our hearts. Water bowls
+            always full. Treats on the house for first-timers.
+          </p>
+          <div style="margin-top:auto; height:2px; width:2rem; border-radius:999px; background:var(--caramel);"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MENU PREVIEW
+  ══════════════════════════════════════════════════════════ -->
+  <section id="menu" style="padding:7rem 0 7rem; background:var(--cream);">
+
+    <!-- Header -->
+    <div style="max-width:72rem; margin:0 auto; padding:0 1.5rem 3rem;" data-animate>
+      <span class="section-label">From the Bar</span>
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+        <h2 class="display-heading" style="font-size:clamp(2.25rem,5vw,3.75rem); margin:0;">
+          Something for Everyone.
+        </h2>
+        <a href="#visit" class="btn-outline" style="padding:0.65rem 1.75rem; white-space:nowrap;">
+          Full Menu
+        </a>
+      </div>
+    </div>
+
+    <!-- Horizontal Scroll -->
+    <div class="menu-scroll"
+         style="display:flex; gap:1.125rem; padding:0 1.5rem 1.5rem;
+                overflow-x:auto; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain;">
+
+      <!-- Card 1 -->
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=544&h=408&fit=crop&auto=format"
+               alt="Honey Lavender Latte" />
+          <div style="position:absolute; inset:0;
+            background:linear-gradient(to top, rgba(42,26,14,0.42) 0%, transparent 50%);"></div>
+        </div>
+        <div style="padding:1.25rem 1.375rem;">
+          <p style="font-family:var(--font-body); font-weight:500; font-size:0.9rem;
+                    color:var(--espresso); margin:0 0 0.35rem;">Honey Lavender Latte</p>
+          <p style="font-family:var(--font-body); font-weight:300; font-size:0.8rem;
+                    line-height:1.6; color:var(--charcoal); opacity:0.68; margin:0 0 0.875rem;">
+            Oat milk · house lavender syrup · light espresso
+          </p>
+          <span style="font-family:var(--font-body); font-weight:500; font-size:0.875rem;
+                       color:var(--caramel);">$6.50</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=544&h=408&fit=crop&auto=format"
+               alt="Cortado" />
+          <div style="position:absolute; inset:0;
+            background:linear-gradient(to top, rgba(42,26,14,0.42) 0%, transparent 50%);"></div>
+        </div>
+        <div style="padding:1.25rem 1.375rem;">
+          <p style="font-family:var(--font-body); font-weight:500; font-size:0.9rem;
+                    color:var(--espresso); margin:0 0 0.35rem;">The Cortado</p>
+          <p style="font-family:var(--font-body); font-weight:300; font-size:0.8rem;
+                    line-height:1.6; color:var(--charcoal); opacity:0.68; margin:0 0 0.875rem;">
+            Equal parts espresso &amp; steamed milk · no frills
+          </p>
+          <span style="font-family:var(--font-body); font-weight:500; font-size:0.875rem;
+                       color:var(--caramel);">$5.00</span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=544&h=408&fit=crop&auto=format"
+               alt="Ceremonial Matcha" />
+          <div style="position:absolute; inset:0;
+            background:linear-gradient(to top, rgba(42,26,14,0.42) 0%, transparent 50%);"></div>
+        </div>
+        <div style="padding:1.25rem 1.375rem;">
+          <p style="font-family:var(--font-body); font-weight:500; font-size:0.9rem;
+                    color:var(--espresso); margin:0 0 0.35rem;">Ceremonial Matcha</p>
+          <p style="font-family:var(--font-body); font-weight:300; font-size:0.8rem;
+                    line-height:1.6; color:var(--charcoal); opacity:0.68; margin:0 0 0.875rem;">
+            Shade-grown ceremonial grade · oat or whole milk
+          </p>
+          <span style="font-family:var(--font-body); font-weight:500; font-size:0.875rem;
+                       color:var(--caramel);">$6.00</span>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=544&h=408&fit=crop&auto=format"
+               alt="Cold Brew Reserve" />
+          <div style="position:absolute; inset:0;
+            background:linear-gradient(to top, rgba(42,26,14,0.42) 0%, transparent 50%);"></div>
+        </div>
+        <div style="padding:1.25rem 1.375rem;">
+          <p style="font-family:var(--font-body); font-weight:500; font-size:0.9rem;
+                    color:var(--espresso); margin:0 0 0.35rem;">Cold Brew Reserve</p>
+          <p style="font-family:var(--font-body); font-weight:300; font-size:0.8rem;
+                    line-height:1.6; color:var(--charcoal); opacity:0.68; margin:0 0 0.875rem;">
+            24-hr steep · Ethiopian blend · served over rock ice
+          </p>
+          <span style="font-family:var(--font-body); font-weight:500; font-size:0.875rem;
+                       color:var(--caramel);">$5.75</span>
+        </div>
+      </div>
+
+      <!-- Card 5: Seasonal -->
+      <div class="menu-card" style="position:relative;">
+        <div style="position:absolute; top:0.875rem; right:0.875rem; z-index:3;
+                    background:var(--caramel); color:var(--white);
+                    font-family:var(--font-body); font-size:0.6rem; font-weight:500;
+                    letter-spacing:0.1em; text-transform:uppercase;
+                    padding:0.3rem 0.75rem; border-radius:999px;">
+          Seasonal
+        </div>
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1572286258217-40f940e91a9f?w=544&h=408&fit=crop&auto=format"
+               alt="Rosemary Maple Oat Latte" />
+          <div style="position:absolute; inset:0;
+            background:linear-gradient(to top, rgba(42,26,14,0.42) 0%, transparent 50%);"></div>
+        </div>
+        <div style="padding:1.25rem 1.375rem;">
+          <p style="font-family:var(--font-body); font-weight:500; font-size:0.9rem;
+                    color:var(--espresso); margin:0 0 0.35rem;">Rosemary Maple Oat</p>
+          <p style="font-family:var(--font-body); font-weight:300; font-size:0.8rem;
+                    line-height:1.6; color:var(--charcoal); opacity:0.68; margin:0 0 0.875rem;">
+            House rosemary syrup · maple · oat milk foam
+          </p>
+          <span style="font-family:var(--font-body); font-weight:500; font-size:0.875rem;
+                       color:var(--caramel);">$7.00</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       VISIT
+  ══════════════════════════════════════════════════════════ -->
+  <section id="visit" style="padding:7rem 1.5rem; background:var(--cream-dk);">
+    <div style="max-width:72rem; margin:0 auto;" data-animate>
+
+      <div class="grid md:grid-cols-2" style="gap:4rem; align-items:start;">
+
+        <!-- Info Column -->
+        <div>
+          <span class="section-label">Find Us</span>
+          <h2 class="display-heading"
+              style="font-size:clamp(2.5rem,5.5vw,4rem); margin:0 0 2.5rem;">
+            Come as you are.
+          </h2>
+
+          <!-- Address -->
+          <div style="margin-bottom:2rem; padding-bottom:2rem;
+                      border-bottom:1px solid rgba(42,26,14,0.1);">
+            <div style="display:flex; gap:0.75rem; align-items:flex-start;">
+              <svg width="18" height="18" stroke="var(--sage)" stroke-width="1.6" fill="none"
+                   stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;">
+                <use href="#icon-map"/>
+              </svg>
+              <div>
+                <p style="font-family:var(--font-body); font-weight:500; font-size:0.9rem;
+                          color:var(--espresso); margin:0 0 0.25rem;">Marna Coffee</p>
+                <p style="font-family:var(--font-body); font-weight:300; font-size:0.875rem;
+                          line-height:1.7; color:var(--charcoal); opacity:0.75; margin:0;">
+                  2 Old London Rd<br />Kingston upon Thames, KT2 6SN
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hours -->
+          <div style="margin-bottom:2rem; padding-bottom:2rem;
+                      border-bottom:1px solid rgba(42,26,14,0.1);">
+            <div style="display:flex; gap:0.75rem; align-items:center; margin-bottom:1rem;">
+              <svg width="17" height="17" stroke="var(--sage)" stroke-width="1.6" fill="none"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <use href="#icon-clock"/>
+              </svg>
+              <p style="font-family:var(--font-body); font-weight:500; font-size:0.8rem;
+                        letter-spacing:0.12em; text-transform:uppercase; color:var(--espresso);
+                        margin:0; opacity:0.75;">Hours</p>
+            </div>
+            <table style="font-family:var(--font-body); font-size:0.875rem; width:100%; max-width:22rem; border-collapse:collapse;">
+              <tbody>
+                <tr class="hours-row">
+                  <td style="padding:0.6rem 2rem 0.6rem 0; font-weight:500; color:var(--espresso);">Mon – Fri</td>
+                  <td style="padding:0.6rem 0; font-weight:300; color:var(--charcoal); opacity:0.7;">7:30 am – 5:00 pm</td>
+                </tr>
+                <tr class="hours-row">
+                  <td style="padding:0.6rem 2rem 0.6rem 0; font-weight:500; color:var(--espresso);">Saturday</td>
+                  <td style="padding:0.6rem 0; font-weight:300; color:var(--charcoal); opacity:0.7;">8:00 am – 6:00 pm</td>
+                </tr>
+                <tr class="hours-row">
+                  <td style="padding:0.6rem 2rem 0.6rem 0; font-weight:500; color:var(--espresso);">Sunday</td>
+                  <td style="padding:0.6rem 0; font-weight:300; color:var(--charcoal); opacity:0.7;">8:00 am – 5:00 pm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Amenities -->
+          <div style="display:flex; flex-direction:column; gap:0.75rem;">
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <svg width="17" height="17" stroke="var(--sage)" stroke-width="1.6" fill="none"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <use href="#icon-wifi"/>
+              </svg>
+              <span style="font-family:var(--font-body); font-weight:300; font-size:0.85rem;
+                           color:var(--charcoal); opacity:0.72;">Free WiFi · Always on</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <svg width="17" height="17" stroke="var(--caramel)" stroke-width="1.6" fill="none"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <use href="#icon-paw"/>
+              </svg>
+              <span style="font-family:var(--font-body); font-weight:300; font-size:0.85rem;
+                           color:var(--charcoal); opacity:0.72;">Dogs welcome at patio &amp; counter seats</span>
+            </div>
+          </div>
+
+          <div style="margin-top:2.5rem;">
+            <a href="https://www.google.com/maps/place/Marna+Coffee/@51.4107407,-0.3032643,17z/data=!4m6!3m5!1s0x48760b38d6cccb33:0xfdea5376a4d90745!8m2!3d51.4107277!4d-0.3006279!16s%2Fg%2F11vrjvglf4" target="_blank" rel="noopener noreferrer" class="btn-sage">
+              Get Directions
+            </a>
+          </div>
+        </div>
+
+        <!-- Map Embed -->
+        <div style="border-radius:1.25rem; overflow:hidden;
+                    box-shadow:0 8px 40px rgba(42,26,14,0.1), 0 2px 8px rgba(42,26,14,0.05);
+                    border:1px solid rgba(42,26,14,0.07);">
+          <iframe
+            width="100%"
+            height="480"
+            frameborder="0"
+            style="display:block; border:0;"
+            src="https://www.google.com/maps/embed/v1/place?key=AIzaSyDoOLq_ts27g3vEog9sGYB0GJSyWBDK9gs&q=Marna+Coffee,Kingston+upon+Thames&center=51.4107277%2C-0.3006279&zoom=16"
+            allowfullscreen=""
+            loading="lazy"
+            title="Marna Coffee location map">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════════════════ -->
+  <footer style="background:var(--espresso); padding:5rem 1.5rem 3rem;">
+    <div style="max-width:72rem; margin:0 auto;">
+
+      <!-- Top row -->
+      <div style="display:flex; flex-direction:column; gap:3rem; align-items:center; text-align:center;
+                  padding-bottom:3rem; margin-bottom:2.5rem;
+                  border-bottom:1px solid rgba(245,239,230,0.1);"
+           class="md:flex-row md:justify-between md:text-left">
+
+        <!-- Logo & Wordmark -->
+        <div style="display:flex; align-items:center; gap:0.875rem;">
+          <img src="brand_assets/image copy.png" alt="Marna logo"
+               style="height:3rem; width:3rem; object-fit:contain;
+                      filter:contrast(9999%) grayscale(1) invert(1);
+                      mix-blend-mode:screen; opacity:0.85;" />
+          <div>
+            <p style="font-family:var(--font-display); font-style:italic; font-size:1.5rem;
+                      color:var(--cream); line-height:1; margin:0;">marna</p>
+            <p style="font-family:var(--font-body); font-size:0.55rem; letter-spacing:0.2em;
+                      text-transform:uppercase; color:rgba(245,239,230,0.45); line-height:1; margin:0.25rem 0 0;">
+              coffee house
+            </p>
+          </div>
+        </div>
+
+        <!-- Tagline -->
+        <p style="font-family:var(--font-display); font-style:italic; font-size:1.375rem;
+                  color:rgba(245,239,230,0.42); margin:0; white-space:nowrap;">
+          "That Good, Dog Day."
+        </p>
+
+        <!-- Social Links -->
+        <div style="display:flex; gap:1.5rem; align-items:center;">
+          <a href="#" class="social-link" aria-label="Follow us on Instagram">
+            <svg width="20" height="20" stroke="currentColor" stroke-width="1.6" fill="none"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <use href="#icon-instagram"/>
+            </svg>
+          </a>
+          <!-- TikTok (custom path since no symbol needed) -->
+          <a href="#" class="social-link" aria-label="Follow us on TikTok">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.75a8.18 8.18 0 0 0 4.78 1.52V6.82a4.85 4.85 0 0 1-1.01-.13z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Footer Nav Links -->
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:2rem;
+                  margin-bottom:2.5rem;" class="md:justify-start">
+        <a href="#about"   style="font-family:var(--font-body); font-size:0.75rem; font-weight:300;
+                                  letter-spacing:0.1em; text-transform:uppercase;
+                                  color:rgba(245,239,230,0.45); text-decoration:none;
+                                  transition:color 0.2s ease;"
+           onmouseover="this.style.color='rgba(245,239,230,0.85)'"
+           onmouseout="this.style.color='rgba(245,239,230,0.45)'">About</a>
+        <a href="#pillars" style="font-family:var(--font-body); font-size:0.75rem; font-weight:300;
+                                  letter-spacing:0.1em; text-transform:uppercase;
+                                  color:rgba(245,239,230,0.45); text-decoration:none;
+                                  transition:color 0.2s ease;"
+           onmouseover="this.style.color='rgba(245,239,230,0.85)'"
+           onmouseout="this.style.color='rgba(245,239,230,0.45)'">Our Values</a>
+        <a href="#menu"    style="font-family:var(--font-body); font-size:0.75rem; font-weight:300;
+                                  letter-spacing:0.1em; text-transform:uppercase;
+                                  color:rgba(245,239,230,0.45); text-decoration:none;
+                                  transition:color 0.2s ease;"
+           onmouseover="this.style.color='rgba(245,239,230,0.85)'"
+           onmouseout="this.style.color='rgba(245,239,230,0.45)'">Menu</a>
+        <a href="#visit"   style="font-family:var(--font-body); font-size:0.75rem; font-weight:300;
+                                  letter-spacing:0.1em; text-transform:uppercase;
+                                  color:rgba(245,239,230,0.45); text-decoration:none;
+                                  transition:color 0.2s ease;"
+           onmouseover="this.style.color='rgba(245,239,230,0.85)'"
+           onmouseout="this.style.color='rgba(245,239,230,0.45)'">Visit</a>
+      </div>
+
+      <!-- Bottom row -->
+      <div style="display:flex; flex-direction:column; gap:0.75rem; align-items:center; text-align:center;"
+           class="md:flex-row md:justify-between md:text-left">
+        <p style="font-family:var(--font-body); font-size:0.75rem; font-weight:300;
+                  color:rgba(245,239,230,0.28); margin:0;">
+          © 2024 Marna Coffee House. All rights reserved.
+        </p>
+        <p style="font-family:var(--font-body); font-size:0.75rem; font-weight:300;
+                  color:rgba(245,239,230,0.28); margin:0;">
+          Made with warmth in London.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCRIPTS
+  ══════════════════════════════════════════════════════════ -->
+  <script>
+    // ── Nav scroll behaviour ──────────────────────────────
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 24) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // ── Mobile menu toggle ────────────────────────────────
+    function toggleMobileMenu() {
+      const menu  = document.getElementById('mobile-menu');
+      const fab   = document.getElementById('mobile-fab');
+      const btn   = document.getElementById('hamburger');
+      const isOpen = menu.classList.contains('open');
+      menu.classList.toggle('open');
+      const nowOpen = !isOpen;
+      if (fab) fab.setAttribute('aria-expanded', String(nowOpen));
+      if (btn) btn.setAttribute('aria-expanded', String(nowOpen));
+      document.body.style.overflow = nowOpen ? 'hidden' : '';
+    }
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const fab  = document.getElementById('mobile-fab');
+      const btn  = document.getElementById('hamburger');
+      menu.classList.remove('open');
+      if (fab) fab.setAttribute('aria-expanded', 'false');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    // Close mobile menu on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileMenu();
+    });
+
+    // ── IntersectionObserver: reveal animations ───────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
