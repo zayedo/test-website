@@ -256,18 +256,56 @@
       background: linear-gradient(to top, rgba(42, 26, 14, 0.45) 0%, transparent 55%);
     }
 
-    /* ─── Mobile Nav Drawer ───────────────────────────── */
+    /* ─── Mobile Nav Drawer (right panel) ────────────── */
     #mobile-menu {
-      display: none;
+      display: block;
       position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
+      top: 0; right: 0; bottom: 0;
+      width: 320px;
+      max-width: 85vw;
       background: var(--cream);
       z-index: 49;
-      padding: 6rem 2rem 2rem;
-      flex-direction: column;
-      gap: 2rem;
+      visibility: hidden;
+      pointer-events: none;
+      clip-path: circle(0% at calc(100% - 2.5rem) 2.5rem);
+      transition:
+        clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.55s;
+      will-change: clip-path;
+      overflow-y: auto;
+      overflow-x: hidden;
     }
-    #mobile-menu.open { display: flex; }
+    #mobile-menu::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      right: 320px;
+      background: rgba(42, 26, 14, 0.35);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    #mobile-menu.open {
+      visibility: visible;
+      pointer-events: auto;
+      clip-path: circle(150% at calc(100% - 2.5rem) 2.5rem);
+      transition:
+        clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0s;
+    }
+    #mobile-menu.open::before {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .menu-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 5.5rem 2.25rem 3rem;
+      min-height: 100%;
+    }
+    .menu-cta { margin-top: auto; padding-top: 2.5rem; }
+
     .mobile-nav-link {
       font-family: var(--font-display);
       font-style: italic;
@@ -311,12 +349,116 @@
     #mobile-fab:hover { transform: scale(1.06); box-shadow: 0 4px 20px rgba(42,26,14,0.18); }
     #mobile-fab:active { transform: scale(0.97); }
 
+    /* ─── Hamburger bars ──────────────────────────────── */
+    .fab-bar {
+      display: block;
+      height: 2px;
+      background: var(--espresso);
+      border-radius: 2px;
+      transform-origin: center;
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity   0.22s ease,
+        width     0.22s ease;
+      will-change: transform, opacity;
+    }
+    .fab-bar--top { width: 20px; }
+    .fab-bar--mid { width: 20px; }
+    .fab-bar--bot { width: 14px; }
+
+    #mobile-fab[aria-expanded="true"] .fab-bar--top {
+      transform: translateY(7px) rotate(45deg);
+      width: 20px;
+    }
+    #mobile-fab[aria-expanded="true"] .fab-bar--mid {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    #mobile-fab[aria-expanded="true"] .fab-bar--bot {
+      transform: translateY(-7px) rotate(-45deg);
+      width: 20px;
+    }
+
+    /* ─── Water-splash animation ──────────────────────── */
+    @keyframes drop-fly {
+      0%   { transform: translate(0, 0) scale(1); opacity: 0.9; }
+      60%  { opacity: 0.6; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+    }
+    @keyframes ripple-burst {
+      0%   { transform: scale(0);   opacity: 0.5; }
+      60%  { opacity: 0.22; }
+      100% { transform: scale(4.5); opacity: 0; }
+    }
+
+    #splash-ring {
+      position: fixed;
+      top: 2.5rem; right: 2.5rem;
+      width: 0; height: 0;
+      pointer-events: none;
+      z-index: 52;
+      overflow: visible;
+    }
+    #splash-ring::after {
+      content: '';
+      position: absolute;
+      top: -18px; left: -18px;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--caramel);
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .drop {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--caramel);
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .drop--a { width:8px; height:8px; top:-4px;   left:-4px;   --dx:-38px; --dy:-32px; }
+    .drop--b { width:5px; height:5px; top:-2.5px; left:-2.5px; --dx:-20px; --dy:28px;  }
+    .drop--c { width:6px; height:6px; top:-3px;   left:-3px;   --dx:-44px; --dy:8px;   }
+    .drop--d { width:4px; height:4px; top:-2px;   left:-2px;   --dx:-28px; --dy:-42px; }
+
+    #splash-ring.is-splashing .drop--a { animation: drop-fly 0.48s cubic-bezier(0.2,0,0.4,1) forwards; }
+    #splash-ring.is-splashing .drop--b { animation: drop-fly 0.42s cubic-bezier(0.2,0,0.4,1) 0.04s forwards; }
+    #splash-ring.is-splashing .drop--c { animation: drop-fly 0.52s cubic-bezier(0.2,0,0.4,1) 0.02s forwards; }
+    #splash-ring.is-splashing .drop--d { animation: drop-fly 0.38s cubic-bezier(0.2,0,0.4,1) 0.06s forwards; }
+    #splash-ring.is-splashing::after   { animation: ripple-burst 0.5s cubic-bezier(0.2,0.6,0.4,1) forwards; }
+
+    /* ─── Menu link stagger ───────────────────────────── */
+    @keyframes link-rise {
+      from { opacity: 0; transform: translateX(20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    #mobile-menu.open .mobile-nav-link {
+      animation: link-rise 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #mobile-menu.open .mobile-nav-link:nth-child(1) { animation-delay: 0.25s; }
+    #mobile-menu.open .mobile-nav-link:nth-child(2) { animation-delay: 0.32s; }
+    #mobile-menu.open .mobile-nav-link:nth-child(3) { animation-delay: 0.39s; }
+    #mobile-menu.open .mobile-nav-link:nth-child(4) { animation-delay: 0.46s; }
+    #mobile-menu.open .menu-cta { animation: link-rise 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.54s both; }
+
     /* ─── Reduced Motion ──────────────────────────────── */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       [data-animate] > * { transition: none; }
       .btn-sage, .btn-outline, .btn-caramel, .pillar-card,
       .menu-card, .menu-card-img img, .social-link { transition: none; }
+      #splash-ring.is-splashing .drop--a,
+      #splash-ring.is-splashing .drop--b,
+      #splash-ring.is-splashing .drop--c,
+      #splash-ring.is-splashing .drop--d,
+      #splash-ring.is-splashing::after { animation: none; }
+      #mobile-menu, #mobile-menu.open {
+        transition: visibility 0s linear 0s;
+        clip-path: none;
+      }
+      .fab-bar { transition: none; }
     }
   </style>
 </head>
@@ -387,12 +529,14 @@
 
   <!-- Mobile Menu Drawer -->
   <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
-    <a href="#about"   class="mobile-nav-link" onclick="closeMobileMenu()">About</a>
-    <a href="#pillars" class="mobile-nav-link" onclick="closeMobileMenu()">Our Values</a>
-    <a href="#menu"    class="mobile-nav-link" onclick="closeMobileMenu()">Menu</a>
-    <a href="#visit"   class="mobile-nav-link" onclick="closeMobileMenu()">Visit</a>
-    <div class="mt-auto">
-      <a href="#visit" class="btn-sage" onclick="closeMobileMenu()">Settle In: Stay a While</a>
+    <div class="menu-inner">
+      <a href="#about"   class="mobile-nav-link" onclick="closeMobileMenu()">About</a>
+      <a href="#pillars" class="mobile-nav-link" onclick="closeMobileMenu()">Our Values</a>
+      <a href="#menu"    class="mobile-nav-link" onclick="closeMobileMenu()">Menu</a>
+      <a href="#visit"   class="mobile-nav-link" onclick="closeMobileMenu()">Visit</a>
+      <div class="menu-cta">
+        <a href="#visit" class="btn-sage" onclick="closeMobileMenu()">Settle In: Stay a While</a>
+      </div>
     </div>
   </div>
 
@@ -448,10 +592,16 @@
   <!-- Mobile Floating Hamburger (mobile only, fixed) -->
   <button id="mobile-fab" aria-label="Open menu" aria-expanded="false"
           onclick="toggleMobileMenu()">
-    <span style="display:block; width:20px; height:2px; background:var(--espresso); border-radius:2px;"></span>
-    <span style="display:block; width:20px; height:2px; background:var(--espresso); border-radius:2px;"></span>
-    <span style="display:block; width:14px; height:2px; background:var(--espresso); border-radius:2px;"></span>
+    <span class="fab-bar fab-bar--top"></span>
+    <span class="fab-bar fab-bar--mid"></span>
+    <span class="fab-bar fab-bar--bot"></span>
   </button>
+  <div id="splash-ring" aria-hidden="true">
+    <span class="drop drop--a"></span>
+    <span class="drop drop--b"></span>
+    <span class="drop drop--c"></span>
+    <span class="drop drop--d"></span>
+  </div>
 
   <!-- ═══════════════════════════════════════════════════════
        HERO
@@ -1017,29 +1167,46 @@
 
     // ── Mobile menu toggle ────────────────────────────────
     function toggleMobileMenu() {
-      const menu  = document.getElementById('mobile-menu');
-      const fab   = document.getElementById('mobile-fab');
-      const btn   = document.getElementById('hamburger');
+      const menu   = document.getElementById('mobile-menu');
+      const fab    = document.getElementById('mobile-fab');
+      const btn    = document.getElementById('hamburger');
+      const ring   = document.getElementById('splash-ring');
       const isOpen = menu.classList.contains('open');
-      menu.classList.toggle('open');
-      const nowOpen = !isOpen;
-      if (fab) fab.setAttribute('aria-expanded', String(nowOpen));
-      if (btn) btn.setAttribute('aria-expanded', String(nowOpen));
-      document.body.style.overflow = nowOpen ? 'hidden' : '';
+      if (!isOpen) {
+        triggerSplash(ring);
+        menu.classList.add('open');
+        fab.setAttribute('aria-expanded', 'true');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      } else {
+        closeMobileMenu();
+      }
     }
     function closeMobileMenu() {
       const menu = document.getElementById('mobile-menu');
       const fab  = document.getElementById('mobile-fab');
       const btn  = document.getElementById('hamburger');
       menu.classList.remove('open');
-      if (fab) fab.setAttribute('aria-expanded', 'false');
+      fab.setAttribute('aria-expanded', 'false');
       if (btn) btn.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
+    }
+    function triggerSplash(ring) {
+      if (!ring || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      ring.classList.remove('is-splashing');
+      void ring.offsetWidth;
+      ring.classList.add('is-splashing');
+      setTimeout(() => ring.classList.remove('is-splashing'), 620);
     }
 
     // Close mobile menu on Escape key
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeMobileMenu();
+    });
+
+    // Close menu when clicking the dim overlay (outside .menu-inner)
+    document.getElementById('mobile-menu').addEventListener('click', function(e) {
+      if (!e.target.closest('.menu-inner')) closeMobileMenu();
     });
 
     // ── IntersectionObserver: reveal animations ───────────
